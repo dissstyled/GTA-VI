@@ -119,10 +119,10 @@ function animarPagina() {
     }
 
     function paradas() {
-        const st = horizontal.scrollTrigger;
+        const tramo = horizontal.scrollTrigger;
         const lista = [0];
         for (let i = 0; i <= ultima; i++) {
-            lista.push(st.start + (st.end - st.start) * i / ultima);
+            lista.push(tramo.start + (tramo.end - tramo.start) * i / ultima);
         }
         return lista;
     }
