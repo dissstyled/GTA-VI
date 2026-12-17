@@ -122,26 +122,18 @@
 
 .historia-imagen img {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 105%;
+    height: 105%;
+    max-width: none;
     object-fit: contain;
     object-position: center bottom;
 }
 
-/* Tablets y ordenadores */
 @media (min-width: 768px) {
     .historia {
         padding: 7rem 4rem 0;
     }
-
-    .historia-imagen img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
 }
-
-/* Móviles */
 @media (max-width: 767px) {
     .historia {
         min-height: 100svh;
@@ -157,10 +149,14 @@
     }
 
     .historia-imagen img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center bottom;
+        transform: scale(1.12);
+    }
+}
+
+/* Respeto a la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .historia-imagen img {
+        transform: none;
     }
 }
 /* ---------- 4 · COMPRAR ---------- */
