@@ -48,14 +48,14 @@
         <!-- ================= 1 · INICIO: modelo 3D del mando de PS5 · una pantalla de alto ================= -->
         <section id="inicio" class="inicio modo-claro relative grid h-svh place-content-center justify-items-center gap-6 bg-acento px-6 pb-16 text-sobre-acento md:pb-0 md:grid-cols-[1fr_auto_1fr_50%] md:gap-x-0 md:gap-y-0 md:px-16">
             <h1 class="sr-only">GTA VI + PS5: Legacy Edition</h1>
-            <div class="-mx-4 flex flex-col gap-4 bg-texto/40 px-4 py-5 text-center md:col-start-2 md:row-start-1 md:mx-0 md:self-end md:justify-self-stretch md:p-6 md:text-left lg:gap-6 lg:p-10">
+            <div class="-mx-4 flex flex-col gap-4 bg-texto/60 px-4 py-5 text-center md:col-start-2 md:row-start-1 md:mx-0 md:self-end md:justify-self-stretch md:p-6 md:text-left lg:gap-6 lg:p-10">
                 <p class="font-cartel text-[min(calc((100vw-3rem)/6.7),4.5rem)] leading-none md:text-4xl lg:text-5xl xl:text-7xl">
                     <span class="block whitespace-nowrap">Cada PlayStation</span>
                     <span class="block">tuvo su GTA</span>
                 </p>
                 <p class="text-xl font-semibold sm:text-2xl lg:text-3xl xl:text-4xl">Tú siempre tuviste el mando</p>
             </div>
-            <div class="md:col-start-2 md:row-start-2 md:self-start md:justify-self-stretch md:bg-texto/40 md:px-6 md:pb-6 lg:px-10 lg:pb-10">
+            <div class="-translate-y-6 md:translate-y-0 md:col-start-2 md:row-start-2 md:self-start md:justify-self-stretch md:bg-texto/60 md:px-6 md:pb-6 lg:px-10 lg:pb-10">
                 <a href="#epocas" class="inline-block cursor-pointer bg-sobre-acento px-8 py-4 text-lg font-bold uppercase text-acento transition lg:px-10 lg:py-5 lg:text-xl hover:bg-texto hover:text-sobre-acento focus-visible:bg-texto focus-visible:text-sobre-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sobre-acento motion-reduce:transition-none">Recorre su historia</a>
             </div>
             <div class="row-start-2 flex w-full justify-center md:col-start-4 md:row-span-2 md:row-start-1 md:pl-8">
@@ -137,7 +137,7 @@
         </section>
 
         <!-- ================= 3 · COMPRAR: pack GTA VI + PS5 · una pantalla de alto ================= -->
-        <section id="comprar" class="comprar modo-claro min-h-svh px-6 py-12 md:px-16 md:py-16">
+        <section id="comprar" class="comprar modo-claro min-h-svh px-6 py-10 md:px-16 md:py-16">
             <div class="comprar-contenido">
                 <div class="comprar-texto">
                     <h2 class="comprar-titulo">
@@ -150,15 +150,15 @@
                     </div>
                     <button type="button" class="cursor-pointer self-start bg-sobre-acento px-8 py-4 text-lg font-bold uppercase text-acento transition lg:px-10 lg:py-5 lg:text-xl hover:bg-texto hover:text-sobre-acento focus-visible:bg-texto focus-visible:text-sobre-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sobre-acento motion-reduce:transition-none">Reservar ahora</button>
                 </div>
-                <article class="comprar-tarjeta">
+                <article class="comprar-tarjeta bg-texto/30 p-4 md:p-6">
                     <div class="comprar-imagen">
                         <img src="media/pack-gta-vi.jpeg" alt="Pack Legacy Edition: consola PS5, mando DualSense y GTA VI" width="1024" height="1024" loading="lazy">
                     </div>
-                    <div class="comprar-precios">
-                        <p>PS5 Digital: 639,99 €</p>
-                        <p>PS5 con lector: 689,99 €</p>
-                        <p>PS5 Pro: 939,99 €</p>
-                    </div>
+                    <ul class="comprar-precios">
+                        <li><span>PS5 Digital</span><span class="comprar-precio">639,99 €</span></li>
+                        <li><span>PS5 con lector</span><span class="comprar-precio">689,99 €</span></li>
+                        <li><span>PS5 Pro</span><span class="comprar-precio">939,99 €</span></li>
+                    </ul>
                 </article>
             </div>
         </section>

@@ -87,14 +87,14 @@
     }
 
     .inicio {
-        background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/inicio-fondo-movil.webp");
+        background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada2.webp");
         background-size: cover;
         background-position: center;
     }
 
     @media (min-width: 768px) {
         .inicio {
-            background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/inicio-fondo.webp");
+            background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada.webp");
         }
     }
 
@@ -217,7 +217,7 @@
         display: grid;
         grid-template-columns: 1fr;
         align-items: center;
-        gap: 2rem;
+        gap: 1.5rem;
         width: 100%;
     }
 
@@ -253,7 +253,7 @@
         display: flex;
         flex-direction: column;
         gap: 1rem;
-        width: min(100%, 26svh + 3rem);
+        width: min(100%, 21svh + 5rem);
         justify-self: center;
     }
 
@@ -261,8 +261,6 @@
         width: 100%;
         aspect-ratio: 1 / 1;
         overflow: hidden;
-        padding: 1.5rem;
-        background-color: var(--color-superficie);
         transition: transform 0.3s ease;
     }
 
@@ -273,9 +271,24 @@
     }
 
     .comprar-precios {
-        font-size: 1.125rem;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .comprar-precios li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.5rem 0;
+        border-top: 1px solid rgb(255 255 255 / 0.3);
+    }
+
+    .comprar-precios li:last-child {
+        border-bottom: 1px solid rgb(255 255 255 / 0.3);
+    }
+
+    .comprar-precio {
         font-weight: 800;
-        line-height: 1.4;
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -287,6 +300,7 @@
     @media (min-width: 768px) {
         .comprar-contenido {
             grid-template-columns: 1fr 1fr;
+            align-items: start;
             gap: 5rem;
         }
 
@@ -304,11 +318,15 @@
 
         .comprar-tarjeta {
             gap: 1.5rem;
-            width: min(100%, 40svh + 6rem);
+            width: min(100%, 40svh + 9rem);
         }
 
-        .comprar-imagen {
-            padding: 3rem;
+        .comprar-precios {
+            font-size: 1.125rem;
+        }
+
+        .comprar-precios li {
+            padding: 0.875rem 0;
         }
     }
 
