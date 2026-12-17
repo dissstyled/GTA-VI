@@ -77,8 +77,6 @@
 }
 /* ---------- 3 · COMPRAR ---------- */
 
-/* ---------- 3 · COMPRAR: pack GTA VI + PS5 ---------- */
-
 .comprar {
     display: flex;
     align-items: center;
@@ -197,6 +195,7 @@
     }
 
 }
+
 
 /* ---------- ANIMACIONES (fuera de capas) ---------- */
 
