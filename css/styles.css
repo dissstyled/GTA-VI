@@ -192,7 +192,6 @@
     }
 }
 
-/* Respeto a la preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
     .historia-imagen img {
         transform: none;
@@ -247,7 +246,6 @@
     color: #ffffff;
 }
 
-/* Tarjeta azul */
 
 .comprar-tarjeta {
     display: flex;
@@ -259,7 +257,6 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Espacio para introducir la imagen */
 
 .comprar-imagen {
     width: 100%;
@@ -274,7 +271,6 @@
     object-fit: cover;
 }
 
-/* Precios */
 
 .comprar-precios {
     color: #ffffff;
@@ -283,7 +279,6 @@
     line-height: 1.4;
 }
 
-/* Resplandor exterior al pasar el cursor */
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 
@@ -294,7 +289,6 @@
 
 }
 
-/* Adaptación a escritorio */
 
 @media (min-width: 768px) {
 
@@ -309,7 +303,6 @@
 
 }
 
-/* Movimiento reducido */
 
 @media (prefers-reduced-motion: reduce) {
 
