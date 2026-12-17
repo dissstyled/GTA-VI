@@ -76,29 +76,28 @@
 
 }
 
-/* ---------- 4 · HISTORIA ---------- */
-
+/* ---------- 3 · HISTORIA ---------- */
+/* ---------- HISTORIA ---------- */
 .historia {
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     min-height: 100svh;
     overflow: hidden;
     background-color: #24399b;
-    color: #ffffff;
+    color: #fff;
     padding: 6rem 1.5rem 0;
 }
 
 .historia-texto {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     max-width: 850px;
 }
 
 .historia-texto h2 {
     margin-bottom: 2rem;
-    font-size: clamp(4rem, 9vw, 8rem);
+    font-size: clamp(3rem, 9vw, 8rem);
     font-weight: 200;
     line-height: 1;
 }
@@ -110,42 +109,61 @@
 }
 
 .historia-imagen {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     width: 100%;
-    margin-top: 3rem;
+    height: 100%;
+    pointer-events: none;
 }
 
 .historia-imagen img {
     display: block;
     width: 100%;
-    height: auto;
-    max-height: 65svh;
+    height: 100%;
     object-fit: contain;
-    object-position: bottom;
+    object-position: center bottom;
 }
 
+/* Tablets y ordenadores */
 @media (min-width: 768px) {
-
     .historia {
         padding: 7rem 4rem 0;
     }
 
     .historia-imagen img {
-        max-height: 65svh;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
     }
-
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Móviles */
+@media (max-width: 767px) {
+    .historia {
+        min-height: 100svh;
+        padding: 5rem 1.5rem 0;
+    }
+
+    .historia-texto h2 {
+        font-size: clamp(3rem, 12vw, 4rem);
+    }
+
+    .historia-texto p {
+        font-size: 1rem;
+    }
+
     .historia-imagen img {
-        animation: none;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
     }
 }
-
-
-/* ---------- 3 · COMPRAR ---------- */
+/* ---------- 4 · COMPRAR ---------- */
 
 .comprar {
     display: flex;
