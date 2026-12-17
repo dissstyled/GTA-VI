@@ -69,13 +69,134 @@
     }
 
 
-    /* ---------- 3 · COMPRAR ---------- */
+   
 
 
     /* ---------- PIE ---------- */
 
 }
+/* ---------- 3 · COMPRAR ---------- */
 
+/* ---------- 3 · COMPRAR: pack GTA VI + PS5 ---------- */
+
+.comprar {
+    display: flex;
+    align-items: center;
+    background-color: #24399b;
+    color: #ffffff;
+}
+
+.comprar-contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 4rem;
+    width: 100%;
+}
+
+.comprar-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.comprar-titulo {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 200;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.comprar-descripcion {
+    max-width: 550px;
+}
+
+.comprar-descripcion h3 {
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 200;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.comprar-descripcion p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+/* Tarjeta azul */
+
+.comprar-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: #344bd5;
+    border-radius: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Espacio para introducir la imagen */
+
+.comprar-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.comprar-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Precios */
+
+.comprar-precios {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Resplandor exterior al pasar el cursor */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .comprar-tarjeta:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 0 35px 5px rgba(255, 255, 255, 0.45);
+    }
+
+}
+
+/* Adaptación a escritorio */
+
+@media (min-width: 768px) {
+
+    .comprar-contenido {
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+    }
+
+    .comprar-tarjeta {
+        padding: 3rem;
+    }
+
+}
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .comprar-tarjeta {
+        transition: none;
+    }
+
+}
 
 /* ---------- ANIMACIONES (fuera de capas) ---------- */
 
