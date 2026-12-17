@@ -68,33 +68,35 @@
         </section>
 
         <!-- ================= 2 · ÉPOCAS: scroll horizontal · una pantalla de alto ================= -->
-        <!-- La pista se moverá en horizontal con GSAP (pin + scrub); una pantalla por época -->
-        <section id="epocas" class="epocas modo-claro h-svh">
+        <!-- 5 diapositivas en orden cronológico; se ve una cada vez y la rueda pasa a la siguiente (js/main.js, bloque 2).
+             El alto y la fila horizontal los pone css/styles.css (sin JS o con movimiento reducido, van una debajo de otra) -->
+        <section id="epocas" class="epocas modo-claro">
             <h2 class="sr-only">Los GTA de cada PlayStation</h2>
 
+            <!-- TEMPORAL: cada diapositiva lleva un color mate (bg-…) solo para distinguirlas; luego, su contenido -->
             <div class="epocas-pista">
                 <!-- ================= PS1 · 1994 ================= -->
-                <article id="ps1" class="epoca">
+                <article id="ps1" class="epoca bg-linea">
                     <h3 class="sr-only">PS1</h3>
                 </article>
 
                 <!-- ================= PS2 · 2000 ================= -->
-                <article id="ps2" class="epoca">
+                <article id="ps2" class="epoca bg-acento">
                     <h3 class="sr-only">PS2</h3>
                 </article>
 
                 <!-- ================= PS3 · 2006 ================= -->
-                <article id="ps3" class="epoca">
+                <article id="ps3" class="epoca bg-texto">
                     <h3 class="sr-only">PS3</h3>
                 </article>
 
                 <!-- ================= PS4 · 2013 ================= -->
-                <article id="ps4" class="epoca">
+                <article id="ps4" class="epoca bg-acento-gta">
                     <h3 class="sr-only">PS4</h3>
                 </article>
 
                 <!-- ================= PS5 · Actualidad ================= -->
-                <article id="ps5" class="epoca">
+                <article id="ps5" class="epoca bg-fondo">
                     <h3 class="sr-only">PS5</h3>
                 </article>
             </div>

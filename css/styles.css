@@ -47,6 +47,26 @@
 
 
     /* ---------- 2 · ÉPOCAS ---------- */
+    /* Sin JS o con movimiento reducido: las diapositivas, una debajo de otra */
+    .epoca {
+        height: 100svh;
+    }
+
+    /* Con JS: la sección mide una pantalla y las diapositivas van en fila; GSAP mueve la pista */
+    .js .epocas {
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    .js .epocas-pista {
+        display: flex;
+        height: 100%;
+    }
+
+    .js .epoca {
+        flex: 0 0 100%;      /* cada una, el ancho entero de la sección */
+        height: 100%;
+    }
 
 
     /* ---------- 3 · COMPRAR ---------- */
