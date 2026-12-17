@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GTA VI</title>
+    <title>GTA VI + PS5: Legacy Edition</title>
 
     <script>document.documentElement.classList.add('js');</script>
 
@@ -24,7 +24,7 @@
             --color-linea: #94958f;
             --color-texto: #16181d;
             --color-texto-suave: #5b5f66;
-            --color-acento: #2d5aa8;
+            --color-acento: #294aa2;
             --color-sobre-acento: #ffffff;
             --color-acento-gta: #c23a5e;
 
@@ -46,26 +46,38 @@
 
     <main class="divide-y divide-linea">
         <!-- ================= 1 · INICIO: modelo 3D del mando de PS5 · una pantalla de alto ================= -->
-        <section id="inicio" class="inicio modo-claro flex h-svh items-center justify-center">
-            <h1 class="sr-only">GTA VI</h1>
-            <model-viewer
-                class="mando"
-                src="models/mando-ps5.glb"
-                alt="Mando DualSense de PlayStation 5 en 3D. Arrástralo para girarlo"
-                camera-controls
-                camera-orbit="0deg 75deg 90%"
-                min-camera-orbit="auto 65deg auto"
-                max-camera-orbit="auto 85deg auto"
-                camera-target="auto -5m auto"
-                disable-zoom
-                disable-pan
-                interaction-prompt="none"
-                touch-action="pan-y">
-                <div slot="progress-bar" class="carga">
-                    <p class="carga-texto">Cargando modelo 3D… <span class="carga-porcentaje">0</span> %</p>
-                    <div class="carga-barra"><div class="carga-relleno"></div></div>
+        <section id="inicio" class="inicio modo-claro flex h-svh flex-col-reverse items-center justify-center gap-4 bg-acento px-6 pb-16 text-sobre-acento md:flex-row md:gap-16 md:px-16 md:pb-0">
+            <h1 class="sr-only">GTA VI + PS5: Legacy Edition</h1>
+            <div class="flex w-full justify-center md:w-1/2">
+                <div class="flex flex-col items-center gap-8 text-center md:items-start md:text-left lg:gap-12">
+                    <p class="text-5xl font-extralight leading-none lg:text-6xl xl:text-7xl 2xl:text-8xl">
+                        <span class="block">Cada</span>
+                        <span class="block font-bold">PlayStation</span>
+                        <span class="block">tuvo su <span class="font-bold">GTA</span>.</span>
+                    </p>
+                    <a href="#epocas" class="cursor-pointer bg-sobre-acento px-8 py-4 text-lg font-bold text-acento transition lg:px-10 lg:py-5 lg:text-xl hover:bg-texto hover:text-sobre-acento focus-visible:bg-texto focus-visible:text-sobre-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sobre-acento motion-reduce:transition-none">Recorre la historia de GTA</a>
                 </div>
-            </model-viewer>
+            </div>
+            <div class="flex w-full justify-center md:w-1/2">
+                <model-viewer
+                    class="mando"
+                    src="models/mando-ps5.glb"
+                    alt="Mando DualSense de PlayStation 5 en 3D. Arrástralo para girarlo"
+                    camera-controls
+                    camera-orbit="0deg 75deg 90%"
+                    min-camera-orbit="auto 65deg auto"
+                    max-camera-orbit="auto 85deg auto"
+                    camera-target="auto -5m auto"
+                    disable-zoom
+                    disable-pan
+                    interaction-prompt="none"
+                    touch-action="pan-y">
+                    <div slot="progress-bar" class="carga">
+                        <p class="carga-texto">Cargando modelo 3D… <span class="carga-porcentaje">0</span> %</p>
+                        <div class="carga-barra"><div class="carga-relleno"></div></div>
+                    </div>
+                </model-viewer>
+            </div>
         </section>
 
         <!-- ================= 2 · ÉPOCAS: scroll horizontal · una pantalla de alto ================= -->
@@ -99,7 +111,7 @@
                 </article>
             </div>
         </section>
-        <section id="historia" class="historia modo-oscuro">
+        <section id="historia" class="historia modo-claro">
 
             <div class="historia-texto">
                 <h2>La Historia</h2>
@@ -158,12 +170,6 @@
 
     <!-- ================= PIE ================= -->
     <footer class="pie modo-oscuro px-6 py-12 text-sm md:px-16">
-        <p class="text-texto-suave">
-            Modelo 3D del mando:
-            <a class="underline underline-offset-4 transition hover:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none" href="https://sketchfab.com/3d-models/ps5-3caf02dc11514ec7a96b9f5d4cdfdbf9">«ps5»</a>
-            de <a class="underline underline-offset-4 transition hover:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none" href="https://sketchfab.com/kiarash8585">KIARASH 3D</a>
-            · licencia <a class="underline underline-offset-4 transition hover:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>
-        </p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>

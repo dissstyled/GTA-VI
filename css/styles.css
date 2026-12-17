@@ -81,9 +81,25 @@
     /* ---------- 1 · INICIO ---------- */
     .mando {
         display: block;
-        width: min(85vw, 36rem, 80svh);
+        width: min(100%, 80vw, 55svh);
         height: auto;
         aspect-ratio: 16 / 15;
+    }
+
+    .inicio .carga {
+        background-color: var(--color-acento);
+    }
+
+    .inicio .carga-texto {
+        color: var(--color-sobre-acento);
+    }
+
+    .inicio .carga-barra {
+        background-color: rgb(255 255 255 / 0.3);
+    }
+
+    .inicio .carga-relleno {
+        background-color: var(--color-sobre-acento);
     }
 
 
@@ -123,8 +139,8 @@
     flex-direction: column;
     min-height: 100svh;
     overflow: hidden;
-    background-color: #24399b;
-    color: #fff;
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
     padding: 6rem 1.5rem 0;
 }
 
@@ -202,8 +218,8 @@
 .comprar {
     display: flex;
     align-items: center;
-    background-color: #24399b;
-    color: #ffffff;
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
 }
 
 .comprar-contenido {
@@ -224,7 +240,7 @@
     font-size: clamp(3rem, 7vw, 6rem);
     font-weight: 200;
     line-height: 1;
-    color: #ffffff;
+    color: var(--color-sobre-acento);
 }
 
 .comprar-descripcion {
@@ -235,7 +251,7 @@
     margin-bottom: 2rem;
     font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: 200;
-    color: #ffffff;
+    color: var(--color-sobre-acento);
     text-decoration: underline;
     text-underline-offset: 0.3em;
 }
@@ -243,7 +259,7 @@
 .comprar-descripcion p {
     font-size: 1.2rem;
     line-height: 1.5;
-    color: #ffffff;
+    color: var(--color-sobre-acento);
 }
 
 
@@ -252,8 +268,7 @@
     flex-direction: column;
     gap: 2rem;
     padding: 2rem;
-    background-color: #344bd5;
-    border-radius: 2rem;
+    background-color: var(--color-superficie);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -262,7 +277,6 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border-radius: 1rem;
 }
 
 .comprar-imagen img {
@@ -273,7 +287,7 @@
 
 
 .comprar-precios {
-    color: #ffffff;
+    color: var(--color-acento);
     font-size: 1rem;
     font-weight: 800;
     line-height: 1.4;
