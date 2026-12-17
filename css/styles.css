@@ -76,6 +76,74 @@
 
 }
 
+/* ---------- 4 · HISTORIA ---------- */
+
+.historia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    overflow: hidden;
+    background-color: #24399b;
+    color: #ffffff;
+    padding: 6rem 1.5rem 0;
+}
+
+.historia-texto {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+}
+
+.historia-texto h2 {
+    margin-bottom: 2rem;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 200;
+    line-height: 1;
+}
+
+.historia-texto p {
+    max-width: 750px;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    line-height: 1.7;
+}
+
+.historia-imagen {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    margin-top: 3rem;
+}
+
+.historia-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65svh;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+@media (min-width: 768px) {
+
+    .historia {
+        padding: 7rem 4rem 0;
+    }
+
+    .historia-imagen img {
+        max-height: 65svh;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .historia-imagen img {
+        animation: none;
+    }
+}
+
 
 /* ---------- 3 · COMPRAR ---------- */
 
