@@ -1,0 +1,86 @@
+/* =========================================================
+   GTA y PlayStation · estilos propios
+   Aspecto y estado inicial: el movimiento lo hace GSAP en js/main.js
+   Docs: https://tailwindcss.com/docs/adding-custom-styles
+   ========================================================= */
+
+@layer theme, base, components, utilities;   /* mismo orden que Tailwind: sus clases ganan */
+
+
+/* ---------- BASE (etiquetas) ---------- */
+@layer base {
+    ::selection {
+        background: var(--color-acento);
+        color: var(--color-sobre-acento);
+    }
+}
+
+
+/* ---------- COMPONENTES (clases propias) ---------- */
+@layer components {
+
+    /* Modos: cada section (y el pie) lleva uno; no meter uno dentro de otro */
+    /* Claro: los colores del @theme, sobre blanco */
+    .modo-claro {
+        background-color: var(--color-superficie);
+        color: var(--color-texto);
+    }
+
+    /* Oscuro: cambia los tokens dentro de la caja, así bg-fondo, text-acento, los botones…
+       funcionan igual sin cambiar ni una clase */
+    .modo-oscuro {
+        --color-fondo: var(--color-oscuro-fondo);
+        --color-superficie: var(--color-oscuro-superficie);
+        --color-linea: var(--color-oscuro-linea);
+        --color-texto: var(--color-oscuro-texto);
+        --color-texto-suave: var(--color-oscuro-texto-suave);
+        --color-acento: var(--color-oscuro-acento);
+        --color-sobre-acento: var(--color-oscuro-sobre-acento);
+        --color-acento-gta: var(--color-oscuro-acento-gta);
+        background-color: var(--color-superficie);
+        color: var(--color-texto);
+    }
+
+    /* Cada uno escribe solo debajo del comentario de su sección (evita conflictos al unir ramas) */
+
+    /* ---------- 1 · INICIO ---------- */
+
+
+    /* ---------- 2 · ÉPOCAS ---------- */
+
+
+    /* ---------- 3 · COMPRAR ---------- */
+
+
+    /* ---------- PIE ---------- */
+
+}
+
+
+/* ---------- ANIMACIONES (fuera de capas) ---------- */
+
+/* ---------- 1 · INICIO ---------- */
+
+
+/* ---------- 2 · ÉPOCAS ---------- */
+
+
+/* ---------- 3 · COMPRAR ---------- */
+
+
+/* ---------- LIBRERÍAS (fuera de capas para ganarles) ---------- */
+
+
+/* ---------- MOVIMIENTO REDUCIDO (fuera de capas: gana a todo) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    /* aquí se quitan las animaciones de este archivo (animation: none, transition: none) */
+
+    /* ---------- 1 · INICIO ---------- */
+
+
+    /* ---------- 2 · ÉPOCAS ---------- */
+
+
+    /* ---------- 3 · COMPRAR ---------- */
+
+}

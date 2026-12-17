@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA VI</title>
+
+    <!-- Con JS, lo que anima GSAP empieza oculto (evita el parpadeo) -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Tipografías: Manrope (texto y títulos) y Anton (solo títulos concretos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@200..800&display=swap">
+
+    <!-- CSS de Lenis y el nuestro -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- model-viewer (ojo: type="module") -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        /* =========================================================
+           SISTEMA DE DISEÑO · lo usamos los tres, sin añadir colores ni fuentes
+           Clase = prefijo + token: --color-acento → bg-acento, text-acento, border-acento
+           Cada section lleva modo-claro o modo-oscuro (css/styles.css): mismas clases en los dos
+           Diseño rectangular: sin esquinas redondeadas (ni en clases ni en styles.css)
+           ========================================================= */
+        @theme static {
+            /* Colores · MODO CLARO (por defecto) */
+            --color-fondo: #f2f2f0;          /* fondo de la página */
+            --color-superficie: #ffffff;     /* fondo de la sección y de los marcos */
+            --color-linea: #94958f;          /* bordes de marcos y separadores */
+            --color-texto: #16181d;          /* títulos y texto principal */
+            --color-texto-suave: #5b5f66;    /* párrafos y notas */
+            --color-acento: #2d5aa8;         /* antetítulos, enlaces y botones */
+            --color-sobre-acento: #ffffff;   /* texto encima del acento */
+            --color-acento-gta: #c23a5e;     /* solo lo de GTA VI (pack y final) */
+
+            /* Colores · MODO OSCURO: no usar estas clases; las aplica .modo-oscuro */
+            --color-oscuro-fondo: #0f1114;
+            --color-oscuro-superficie: #16181d;
+            --color-oscuro-linea: #64666d;
+            --color-oscuro-texto: #f2f2f0;
+            --color-oscuro-texto-suave: #a6aab1;
+            --color-oscuro-acento: #8fb0f0;
+            --color-oscuro-sobre-acento: #16181d;
+            --color-oscuro-acento-gta: #e0577b;
+
+            /* Tipografías */
+            --font-texto: "Manrope", system-ui, sans-serif;   /* todo el texto y los títulos (fina: font-extralight) */
+            --font-cartel: "Anton", sans-serif;               /* solo títulos concretos elegidos a mano */
+        }
+    </style>
+</head>
+<body class="bg-fondo font-texto text-texto">
+
+    <!-- Secciones separadas por una línea (divide-y), como en el esquema -->
+    <!-- Los títulos son invisibles (sr-only) hasta que haya contenido: mantienen el HTML semántico -->
+    <main class="divide-y divide-linea">
+        <!-- ================= 1 · INICIO: modelo 3D del mando de PS5 · una pantalla de alto ================= -->
+        <section id="inicio" class="inicio modo-claro h-svh">
+            <h1 class="sr-only">GTA VI</h1>
+            <!-- Aquí: <model-viewer> del mando (models/…glb) con su pantalla de carga -->
+        </section>
+
+        <!-- ================= 2 · ÉPOCAS: scroll horizontal · una pantalla de alto ================= -->
+        <!-- La pista se moverá en horizontal con GSAP (pin + scrub); una pantalla por época -->
+        <section id="epocas" class="epocas modo-claro h-svh">
+            <h2 class="sr-only">Los GTA de cada PlayStation</h2>
+
+            <div class="epocas-pista">
+                <!-- ================= PS1 · 1994 ================= -->
+                <article id="ps1" class="epoca">
+                    <h3 class="sr-only">PS1</h3>
+                </article>
+
+                <!-- ================= PS2 · 2000 ================= -->
+                <article id="ps2" class="epoca">
+                    <h3 class="sr-only">PS2</h3>
+                </article>
+
+                <!-- ================= PS3 · 2006 ================= -->
+                <article id="ps3" class="epoca">
+                    <h3 class="sr-only">PS3</h3>
+                </article>
+
+                <!-- ================= PS4 · 2013 ================= -->
+                <article id="ps4" class="epoca">
+                    <h3 class="sr-only">PS4</h3>
+                </article>
+
+                <!-- ================= PS5 · Actualidad ================= -->
+                <article id="ps5" class="epoca">
+                    <h3 class="sr-only">PS5</h3>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 3 · COMPRAR: pack GTA VI + PS5 · alto según su contenido ================= -->
+        <section id="comprar" class="comprar modo-claro px-6 py-24 md:px-16">
+            <h2 class="sr-only">Pack GTA VI + PS5</h2>
+        </section>
+    </main>
+
+    <!-- ================= PIE ================= -->
+    <footer class="pie modo-oscuro px-6 py-12 text-sm md:px-16">
+        <!-- Aquí (obligatorio): créditos de cada modelo 3D (autor, licencia y enlace)
+             y «Proyecto académico · MWHE · UDIT 2026/27» -->
+    </footer>
+
+    <!-- GSAP, ScrollTrigger y Lenis, y después nuestro JS -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
