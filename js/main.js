@@ -80,7 +80,8 @@ function animarPagina() {
 
 
     /* ---------- 2 · ÉPOCAS: scroll horizontal ---------- */
-    const ultima = gsap.utils.toArray('.epoca').length - 1;
+    const epocas = gsap.utils.toArray('.epoca');
+    const ultima = epocas.length - 1;
     const conRaton = window.matchMedia('(pointer: fine)').matches;
     const duracion = 0.8;
     const suave = gsap.parseEase('power2.inOut');
@@ -89,9 +90,8 @@ function animarPagina() {
     let ultimaRueda = 0;
     let dentroAntes = false;
 
-    const horizontal = gsap.to('.epocas-pista', {
-        xPercent: -100 * ultima,
-        ease: 'none',
+    const horizontal = gsap.timeline({
+        defaults: { ease: 'none', duration: 1 },
         scrollTrigger: {
             trigger: '#epocas',
             start: 'top top',
@@ -107,6 +107,30 @@ function animarPagina() {
                 }
             }
         }
+    });
+
+    horizontal.to('.epocas-pista', { xPercent: -100 * ultima, duration: ultima });
+
+    epocas.forEach(function (epoca, i) {
+        if (i === ultima || !epoca.querySelector('.epoca-escena')) {
+            return;
+        }
+        horizontal.to(epoca.querySelector('.epoca-fondo'), {
+            x: function () {
+                return epoca.offsetWidth * 0.1;
+            }
+        }, i);
+        horizontal.to(epoca.querySelector('.epoca-texto'), {
+            x: function () {
+                return epoca.offsetWidth * 0.35;
+            }
+        }, i);
+        horizontal.to(epoca.querySelector('.epoca-logo'), {
+            x: function () {
+                return epoca.offsetWidth;
+            },
+            scale: 1.1
+        }, i);
     });
 
     if (!conRaton) {
