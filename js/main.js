@@ -46,11 +46,25 @@ function animarPagina() {
     /* ---------- 1 · INICIO: modelo 3D del mando ---------- */
     const visor = document.querySelector('.mando');
     const vuelta = 180;
-    const camara = { giro: 0 };
+    const reposoPorSegundo = 3;
+    const camara = { giro: 0, reposo: 0 };
     let partida;
+    let tocando = false;
+    let ultimoToque = 0;
+
+    function soltar() {
+        tocando = false;
+        ultimoToque = Date.now();
+    }
+
+    visor.addEventListener('pointerdown', function () {
+        tocando = true;
+    });
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
 
     function moverCamara() {
-        const giro = partida.theta + camara.giro * Math.PI / 180;
+        const giro = partida.theta + (camara.giro + camara.reposo) * Math.PI / 180;
         visor.cameraOrbit = giro + 'rad ' + partida.phi + 'rad ' + partida.radius + 'm';
     }
 
@@ -60,8 +74,17 @@ function animarPagina() {
         visor.addEventListener('camera-change', function (evento) {
             if (evento.detail.source === 'user-interaction') {
                 partida = visor.getCameraOrbit();
-                partida.theta -= camara.giro * Math.PI / 180;
+                partida.theta -= (camara.giro + camara.reposo) * Math.PI / 180;
+                ultimoToque = Date.now();
             }
+        });
+
+        gsap.ticker.add(function (tiempo, delta) {
+            if (tocando || ScrollTrigger.isScrolling() || Date.now() - ultimoToque < 500) {
+                return;
+            }
+            camara.reposo += reposoPorSegundo * delta / 1000;
+            moverCamara();
         });
 
         gsap.to(camara, {
@@ -84,6 +107,7 @@ function animarPagina() {
     const ultima = epocas.length - 1;
     const conRaton = window.matchMedia('(pointer: fine)').matches;
     const duracion = 0.8;
+    const pausa = 0.15;
     const suave = gsap.parseEase('power2.inOut');
     let moviendo = false;
     let pendiente = 0;
@@ -111,26 +135,40 @@ function animarPagina() {
 
     horizontal.to('.epocas-pista', { xPercent: -100 * ultima, duration: ultima });
 
+    const capas = [
+        { selector: '.epoca-fondo', retraso: 0.1, escala: 1 },
+        { selector: '.epoca-texto', retraso: 0.35, escala: 1 },
+        { selector: '.epoca-logo', retraso: 0.8, escala: 1.1 },
+        { selector: '.epoca-personaje', retraso: 0.75, escala: 1.13 },
+        { selector: '.epoca-delante', retraso: 0.7, escala: 1.16 }
+    ];
+
     epocas.forEach(function (epoca, i) {
-        if (i === ultima || !epoca.querySelector('.epoca-escena')) {
+        if (!epoca.querySelector('.epoca-escena')) {
             return;
         }
-        horizontal.to(epoca.querySelector('.epoca-fondo'), {
-            x: function () {
-                return epoca.offsetWidth * 0.1;
+        capas.forEach(function (capa) {
+            const elementos = epoca.querySelectorAll(capa.selector);
+            if (!elementos.length) {
+                return;
             }
-        }, i);
-        horizontal.to(epoca.querySelector('.epoca-texto'), {
-            x: function () {
-                return epoca.offsetWidth * 0.35;
+            if (i > 0) {
+                horizontal.from(elementos, {
+                    x: function () {
+                        return -epoca.offsetWidth * capa.retraso;
+                    },
+                    scale: capa.escala
+                }, i - 1);
             }
-        }, i);
-        horizontal.to(epoca.querySelector('.epoca-logo'), {
-            x: function () {
-                return epoca.offsetWidth;
-            },
-            scale: 1.1
-        }, i);
+            if (i < ultima) {
+                horizontal.to(elementos, {
+                    x: function () {
+                        return epoca.offsetWidth * capa.retraso;
+                    },
+                    scale: capa.escala
+                }, i);
+            }
+        });
     });
 
     if (!conRaton) {
@@ -182,7 +220,7 @@ function animarPagina() {
                 pendiente = 0;
                 pasar(abajo);
             }
-        }, duracion * 1000);
+        }, (duracion + pausa) * 1000);
     }
 
     if (conRaton) {
