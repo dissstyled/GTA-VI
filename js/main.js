@@ -201,7 +201,7 @@ function animarPagina() {
         if (destino !== undefined) {
             deslizar(destino);
         } else if (abajo) {
-            deslizar('#historia');
+            deslizar('#comprar');
         }
     }
 
