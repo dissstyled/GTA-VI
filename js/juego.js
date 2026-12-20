@@ -12,6 +12,9 @@ gsap.ticker.add(function (tiempo) {
     lenis.raf(tiempo * 1000);
 });
 gsap.ticker.lagSmoothing(0);
+ScrollTrigger.addEventListener('refresh', function () {
+    lenis.resize();
+});
 
 document.querySelectorAll('model-viewer').forEach(function (visor) {
     const carga = visor.querySelector('.carga');
