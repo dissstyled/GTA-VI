@@ -31,6 +31,20 @@
         color: var(--color-texto);
     }
 
+       
+    .barra-progreso {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        height: 4px;
+        background-color: white;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+    }
+
+
     .carga {
         position: absolute;
         inset: 0;
@@ -453,6 +467,8 @@
         .comprar-precios li {
             padding: 0.875rem 0;
         }
+        
+        
     }
 
 
@@ -462,7 +478,18 @@
 
 
 /* ---------- ANIMACIONES (fuera de capas) ---------- */
+@keyframes progreso {
+    to {
+        transform: scaleX(1);
+    }
+}
 
+@supports (animation-timeline: scroll()) {
+    .barra-progreso {
+        animation: progreso linear both;
+        animation-timeline: scroll(root);
+    }
+}
 /* ---------- 1 · INICIO ---------- */
 
 
@@ -496,5 +523,9 @@
     /* ---------- 3 · COMPRAR ---------- */
     .comprar-imagen {
         transition: none;
+    }
+    .barra-progreso {
+        animation: none;
+        transform: scaleX(0);
     }
 }
