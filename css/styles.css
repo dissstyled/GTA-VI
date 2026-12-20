@@ -30,20 +30,17 @@
         background-color: var(--color-superficie);
         color: var(--color-texto);
     }
-
-       
     .barra-progreso {
         position: fixed;
         inset: 0 0 auto 0;
         z-index: 50;
         height: 4px;
-        background-color: white;
-        box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+        background-color:rgb(255, 255, 255);
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
         transform-origin: 0 50%;
         transform: scaleX(0);
         pointer-events: none;
     }
-
 
     .carga {
         position: absolute;
@@ -193,7 +190,7 @@
     }
 
     .epoca-titulo {
-        font-size: 2.5rem;
+        font-size: min(2.5rem, 9.7vw);
         line-height: 1.1;
     }
 
@@ -467,8 +464,36 @@
         .comprar-precios li {
             padding: 0.875rem 0;
         }
-        
-        
+    }
+
+
+    /* ---------- 5 · PÁGINAS DE JUEGO ---------- */
+    .portada-juego,
+    .js .portada-juego {
+        height: 75svh;
+    }
+
+    @media (min-width: 1024px) {
+        .portada-juego .epoca-escena,
+        .portada-juego .epoca-personaje {
+            width: min(100%, 100svh, 1440px);
+        }
+
+        .portada-juego .epoca-escena,
+        .portada-juego .epoca-texto {
+            font-size: min(1.111vw, 1.1111svh, 16px);
+        }
+    }
+
+    .juego-modelo {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .js .entrar {
+        visibility: hidden;
     }
 
 
@@ -490,6 +515,7 @@
         animation-timeline: scroll(root);
     }
 }
+
 /* ---------- 1 · INICIO ---------- */
 
 
