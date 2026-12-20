@@ -287,76 +287,159 @@
 
 
     /* ---------- 3 · HISTORIA ---------- */
+    .titulo-caja {
+        padding: 0.2em 0.45em;
+        background-color: rgb(0 0 0 / 0.8);
+    }
+
     .historia {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        min-height: 100svh;
-        overflow: hidden;
-        padding: 5rem 1.5rem 0;
+        padding-top: 4rem;
         background-color: var(--color-acento);
         color: var(--color-sobre-acento);
     }
 
-    .historia-texto {
-        position: relative;
-        z-index: 2;
-        max-width: 850px;
+    .historia-cuerpo {
+        display: flex;
+        flex-direction: column;
+        gap: 5rem;
+        padding: 3rem 0 4rem;
     }
 
-    .historia-texto h2 {
-        margin-bottom: 2rem;
-        font-size: clamp(3rem, 12vw, 4rem);
-        font-weight: 200;
+    .historia-titulo,
+    .historia-texto {
+        padding: 0 1.5rem;
+    }
+
+    .historia-titulo {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: clamp(2.25rem, 5vw, 4.5rem);
         line-height: 1;
     }
 
-    .historia-texto p {
-        max-width: 750px;
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-
-    .historia-imagen {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
+    .historia-pista {
         display: flex;
-        justify-content: center;
-        align-items: flex-end;
-        pointer-events: none;
+        overflow-x: auto;
+        padding: 0.5rem 1.5rem;
     }
 
-    .historia-imagen img {
-        width: 105%;
-        height: 105%;
-        max-width: none;
+    .historia-paso {
+        flex: 0 0 auto;
+        width: min(70vw, 22rem);
+    }
+
+    .historia-enlace {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        opacity: 0.45;
+        transition: opacity 0.3s ease;
+    }
+
+    .historia-enlace:hover,
+    .historia-enlace:focus-visible,
+    .historia-actual .historia-enlace {
+        opacity: 1;
+    }
+
+    .historia-logo {
+        width: 55%;
+        height: 4rem;
         object-fit: contain;
-        object-position: center bottom;
-        transform: scale(1.12);
+    }
+
+    .historia-linea {
+        position: relative;
+        width: 100%;
+        height: 1px;
+        background-color: rgb(255 255 255 / 0.5);
+    }
+
+    .historia-punto {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0.875rem;
+        height: 0.875rem;
+        border: 2px solid var(--color-sobre-acento);
+        background-color: var(--color-acento);
+        transform: translate(-50%, -50%);
+    }
+
+    .historia-actual .historia-punto {
+        width: 1.25rem;
+        height: 1.25rem;
+        background-color: var(--color-sobre-acento);
+    }
+
+    .historia-consola {
+        width: 80%;
+        height: 22svh;
+        object-fit: contain;
+    }
+
+    .historia-nombre {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .historia-texto {
+        max-width: calc(750px + 3rem);
+        font-size: 0.9375rem;
+        line-height: 1.7;
     }
 
     @media (min-width: 768px) {
         .historia {
-            padding: 7rem 4rem 0;
+            padding-top: 5rem;
         }
 
-        .historia-texto h2 {
-            font-size: clamp(3rem, 9vw, 8rem);
+        .historia-titulo {
+            flex-direction: row;
         }
 
-        .historia-texto p {
-            font-size: clamp(1rem, 2vw, 1.3rem);
+        .historia-cuerpo {
+            gap: 12rem;
+            padding: 4.5rem 0 6rem;
         }
 
-        .historia-imagen img {
-            transform: none;
+        .historia-titulo,
+        .historia-texto {
+            padding: 0 4rem;
+        }
+
+        .historia-pista {
+            padding: 0.5rem 4rem;
+        }
+
+        .historia-paso {
+            width: min(32vw, 26rem);
+        }
+
+        .historia-logo {
+            height: 6rem;
+        }
+
+        .historia-consola {
+            height: 24svh;
+        }
+
+        .historia-nombre {
+            font-size: 1.125rem;
+        }
+
+        .historia-texto {
+            max-width: calc(900px + 8rem);
+            font-size: clamp(1rem, 1.4vw, 1.125rem);
         }
     }
 
 
     /* ---------- 4 · COMPRAR ---------- */
     .comprar {
+        position: relative;
         display: flex;
         align-items: center;
         background-color: var(--color-acento);
@@ -367,7 +450,7 @@
         display: grid;
         grid-template-columns: 1fr;
         align-items: center;
-        gap: 1.5rem;
+        gap: 2.25rem;;
         width: 100%;
     }
 
@@ -383,15 +466,22 @@
         line-height: 1;
     }
 
+    .comprar-nombre {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .comprar-antetitulo {
         display: block;
-        margin-bottom: 1rem;
+        margin-bottom: 1.5rem;
         font-size: 1rem;
         font-weight: 400;
     }
 
     .comprar-descripcion {
         max-width: 550px;
+        margin-top: 0.75rem;
     }
 
     .comprar-descripcion p {
@@ -402,25 +492,30 @@
     .comprar-tarjeta {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-        width: min(100%, 21svh + 5rem);
-        justify-self: center;
+        margin: 0 -1.5rem -2.5rem;
     }
 
     .comprar-imagen {
+        flex: 0 1 auto;
         width: 100%;
+        min-height: 0;
         aspect-ratio: 1 / 1;
         overflow: hidden;
-        transition: transform 0.3s ease;
     }
 
     .comprar-imagen img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transition: transform 0.3s ease;
     }
 
     .comprar-precios {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2rem 1.5rem 2.5rem;
         font-size: 1rem;
         line-height: 1.5;
     }
@@ -430,10 +525,6 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 0.5rem 0;
-        border-top: 1px solid rgb(255 255 255 / 0.3);
-    }
-
-    .comprar-precios li:last-child {
         border-bottom: 1px solid rgb(255 255 255 / 0.3);
     }
 
@@ -442,8 +533,8 @@
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-        .comprar-imagen:hover {
-            transform: translateY(-8px) scale(1.02);
+        .comprar-imagen:hover img {
+            transform: scale(1.04);
         }
     }
 
@@ -459,7 +550,12 @@
         }
 
         .comprar-antetitulo {
+            margin-bottom: 2.25rem;
             font-size: 1.25rem;
+        }
+
+        .comprar-descripcion {
+            margin-top: 1rem;
         }
 
         .comprar-descripcion p {
@@ -467,16 +563,21 @@
         }
 
         .comprar-tarjeta {
-            gap: 1.5rem;
-            width: min(100%, 40svh + 9rem);
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: calc(9rem + (100% - 13rem) * 0.75 - min((100% - 13rem) / 2, 40svh + 9rem) / 2);
+            margin: 0;
         }
 
         .comprar-precios {
-            font-size: 1.125rem;
+            padding: 1.5rem 2.5rem;
+            font-size: clamp(1.125rem, 1.4vw, 1.5rem);
         }
 
         .comprar-precios li {
-            padding: 0.875rem 0;
+            padding: 0.75rem 0;
         }
     }
 
@@ -816,7 +917,11 @@
 
 
     /* ---------- 3 · COMPRAR ---------- */
-    .comprar-imagen {
+    .comprar-imagen img {
+        transition: none;
+    }
+
+    .historia-enlace {
         transition: none;
     }
     .barra-progreso {

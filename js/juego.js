@@ -154,4 +154,26 @@ function animarPagina() {
             }
         });
     });
+
+
+    /* ---------- 4 · HISTORIA: la saga en horizontal con la rueda ---------- */
+    const pista = document.querySelector('.historia-pista');
+    let destino = 0;
+    let ultimaRueda = 0;
+
+    pista.addEventListener('wheel', function (evento) {
+        const delta = Math.abs(evento.deltaX) > Math.abs(evento.deltaY) ? evento.deltaX : evento.deltaY;
+        const maximo = pista.scrollWidth - pista.clientWidth;
+        if (Date.now() - ultimaRueda > 600) {
+            destino = pista.scrollLeft;
+        }
+        if ((delta < 0 && destino <= 0) || (delta > 0 && destino >= maximo)) {
+            return;
+        }
+        evento.preventDefault();
+        evento.stopPropagation();
+        ultimaRueda = Date.now();
+        destino = Math.min(maximo, Math.max(0, destino + delta));
+        gsap.to(pista, { scrollLeft: destino, duration: 0.6, ease: 'power2.out', overwrite: true });
+    }, { passive: false });
 }
