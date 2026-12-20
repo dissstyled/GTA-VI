@@ -1,0 +1,557 @@
+@layer theme, base, components, utilities;
+
+
+/* ---------- BASE (etiquetas) ---------- */
+@layer base {
+    ::selection {
+        background: var(--color-acento);
+        color: var(--color-sobre-acento);
+    }
+}
+
+
+/* ---------- COMPONENTES (clases propias) ---------- */
+@layer components {
+
+    .modo-claro {
+        background-color: var(--color-superficie);
+        color: var(--color-texto);
+    }
+
+    .modo-oscuro {
+        --color-fondo: var(--color-oscuro-fondo);
+        --color-superficie: var(--color-oscuro-superficie);
+        --color-linea: var(--color-oscuro-linea);
+        --color-texto: var(--color-oscuro-texto);
+        --color-texto-suave: var(--color-oscuro-texto-suave);
+        --color-acento: var(--color-oscuro-acento);
+        --color-sobre-acento: var(--color-oscuro-sobre-acento);
+        --color-acento-gta: var(--color-oscuro-acento-gta);
+        background-color: var(--color-superficie);
+        color: var(--color-texto);
+    }
+    .barra-progreso {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        height: 4px;
+        background-color:rgb(255, 255, 255);
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+    }
+
+    .carga {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        background-color: var(--color-superficie);
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .carga.oculta {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .carga-texto {
+        padding: 0 1.5rem;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--color-texto-suave);
+    }
+
+    .carga-barra {
+        width: min(14rem, 70%);
+        height: 4px;
+        overflow: hidden;
+        background-color: var(--color-linea);
+    }
+
+    .carga-relleno {
+        width: 0%;
+        height: 100%;
+        background-color: var(--color-acento);
+        transition: width 0.2s ease;
+    }
+
+    .carga.error .carga-barra {
+        display: none;
+    }
+
+    .carga.error .carga-texto {
+        color: var(--color-acento-gta);
+    }
+
+
+    /* ---------- 1 · INICIO ---------- */
+    .mando {
+        display: block;
+        width: min(100%, 80vw, 55svh);
+        height: auto;
+        aspect-ratio: 16 / 15;
+    }
+
+    .inicio {
+        background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada2.webp");
+        background-size: cover;
+        background-position: center;
+    }
+
+    @media (min-width: 768px) {
+        .inicio {
+            background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada.webp");
+        }
+    }
+
+    .inicio .carga {
+        background-color: transparent;
+    }
+
+    .inicio .carga-texto {
+        color: var(--color-sobre-acento);
+    }
+
+    .inicio .carga-barra {
+        background-color: rgb(255 255 255 / 0.3);
+    }
+
+    .inicio .carga-relleno {
+        background-color: var(--color-sobre-acento);
+    }
+
+
+    /* ---------- 2 · ÉPOCAS ---------- */
+    .epoca {
+        position: relative;
+        z-index: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        height: 100svh;
+        background-color: #000;
+        color: var(--color-sobre-acento);
+    }
+
+    .epoca-fondo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .epoca-escena {
+        position: relative;
+        width: min(100%, 70svh);
+        margin-inline: auto;
+    }
+
+    .epoca-logo,
+    .epoca-delante {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .epoca-delante {
+        z-index: 1;
+    }
+
+    .epoca-personaje {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: min(100%, 70svh);
+    }
+
+    .epoca-texto {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 0 1.5rem;
+    }
+
+    .epoca-titulo,
+    .epoca-consola,
+    .epoca-descripcion {
+        padding: 0.5rem 0.75rem;
+        background-color: rgb(0 0 0 / 0.6);
+    }
+
+    .epoca-titulo {
+        font-size: min(2.5rem, 9.7vw);
+        line-height: 1.1;
+    }
+
+    .epoca-consola {
+        font-size: 1.25rem;
+    }
+
+    .epoca-descripcion {
+        max-width: 30rem;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .epoca-boton {
+        margin-top: 1rem;
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+    }
+
+    @media (min-width: 1024px) {
+        .epoca-escena {
+            width: min(100%, 133.33svh, 1440px);
+            aspect-ratio: 4 / 3;
+            font-size: min(1.111vw, 1.4815svh, 16px);
+        }
+
+        .epoca-personaje {
+            width: min(100%, 133.33svh, 1440px);
+        }
+
+        .epoca-texto {
+            position: absolute;
+            width: 37%;
+            gap: 0.625em;
+            padding: 0;
+        }
+
+        .epoca-titulo {
+            padding: 0.16em 0.4em;
+            font-size: 3.125em;
+            line-height: 1.33;
+        }
+
+        .epoca-consola {
+            padding: 0.375em 0.625em;
+            font-size: 2em;
+            line-height: 1.2;
+        }
+
+        .epoca-descripcion {
+            max-width: none;
+            padding: 0.5em 0.8333em;
+            font-size: 1.5em;
+            line-height: 1.35;
+        }
+
+        .epoca-boton {
+            width: 16.3em;
+            height: 4.8em;
+            margin-top: 1.25em;
+            padding: 0;
+            font-size: 1.5em;
+        }
+    }
+
+    .js .epocas {
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    .js .epocas-pista {
+        display: flex;
+        height: 100%;
+    }
+
+    .js .epoca {
+        flex: 0 0 100%;
+        height: 100%;
+    }
+
+
+    /* ---------- 3 · HISTORIA ---------- */
+    .historia {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: 5rem 1.5rem 0;
+        background-color: var(--color-acento);
+        color: var(--color-sobre-acento);
+    }
+
+    .historia-texto {
+        position: relative;
+        z-index: 2;
+        max-width: 850px;
+    }
+
+    .historia-texto h2 {
+        margin-bottom: 2rem;
+        font-size: clamp(3rem, 12vw, 4rem);
+        font-weight: 200;
+        line-height: 1;
+    }
+
+    .historia-texto p {
+        max-width: 750px;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .historia-imagen {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        pointer-events: none;
+    }
+
+    .historia-imagen img {
+        width: 105%;
+        height: 105%;
+        max-width: none;
+        object-fit: contain;
+        object-position: center bottom;
+        transform: scale(1.12);
+    }
+
+    @media (min-width: 768px) {
+        .historia {
+            padding: 7rem 4rem 0;
+        }
+
+        .historia-texto h2 {
+            font-size: clamp(3rem, 9vw, 8rem);
+        }
+
+        .historia-texto p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+        }
+
+        .historia-imagen img {
+            transform: none;
+        }
+    }
+
+
+    /* ---------- 4 · COMPRAR ---------- */
+    .comprar {
+        display: flex;
+        align-items: center;
+        background-color: var(--color-acento);
+        color: var(--color-sobre-acento);
+    }
+
+    .comprar-contenido {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 1.5rem;
+        width: 100%;
+    }
+
+    .comprar-texto {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .comprar-titulo {
+        font-size: clamp(2.25rem, 5vw, 4.5rem);
+        font-weight: 200;
+        line-height: 1;
+    }
+
+    .comprar-antetitulo {
+        display: block;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    .comprar-descripcion {
+        max-width: 550px;
+    }
+
+    .comprar-descripcion p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .comprar-tarjeta {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: min(100%, 21svh + 5rem);
+        justify-self: center;
+    }
+
+    .comprar-imagen {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .comprar-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .comprar-precios {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .comprar-precios li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.5rem 0;
+        border-top: 1px solid rgb(255 255 255 / 0.3);
+    }
+
+    .comprar-precios li:last-child {
+        border-bottom: 1px solid rgb(255 255 255 / 0.3);
+    }
+
+    .comprar-precio {
+        font-weight: 800;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .comprar-imagen:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+    }
+
+    @media (min-width: 768px) {
+        .comprar-contenido {
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            gap: 5rem;
+        }
+
+        .comprar-texto {
+            gap: 3rem;
+        }
+
+        .comprar-antetitulo {
+            font-size: 1.25rem;
+        }
+
+        .comprar-descripcion p {
+            font-size: 1.2rem;
+        }
+
+        .comprar-tarjeta {
+            gap: 1.5rem;
+            width: min(100%, 40svh + 9rem);
+        }
+
+        .comprar-precios {
+            font-size: 1.125rem;
+        }
+
+        .comprar-precios li {
+            padding: 0.875rem 0;
+        }
+    }
+
+
+    /* ---------- 5 · PÁGINAS DE JUEGO ---------- */
+    .portada-juego,
+    .js .portada-juego {
+        height: 75svh;
+    }
+
+    @media (min-width: 1024px) {
+        .portada-juego .epoca-escena,
+        .portada-juego .epoca-personaje {
+            width: min(100%, 100svh, 1440px);
+        }
+
+        .portada-juego .epoca-escena,
+        .portada-juego .epoca-texto {
+            font-size: min(1.111vw, 1.1111svh, 16px);
+        }
+    }
+
+    .juego-modelo {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .js .entrar {
+        visibility: hidden;
+    }
+
+
+    /* ---------- PIE ---------- */
+
+}
+
+
+/* ---------- ANIMACIONES (fuera de capas) ---------- */
+@keyframes progreso {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    .barra-progreso {
+        animation: progreso linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+/* ---------- 1 · INICIO ---------- */
+
+
+/* ---------- 2 · ÉPOCAS ---------- */
+
+
+/* ---------- 3 · COMPRAR ---------- */
+
+
+/* ---------- LIBRERÍAS (fuera de capas para ganarles) ---------- */
+
+
+/* ---------- MOVIMIENTO REDUCIDO (fuera de capas: gana a todo) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .carga,
+    .carga-relleno {
+        transition: none;
+    }
+
+    /* ---------- 1 · INICIO ---------- */
+
+
+    /* ---------- 2 · ÉPOCAS ---------- */
+
+
+    .historia-imagen img {
+        transform: none;
+    }
+
+
+    /* ---------- 3 · COMPRAR ---------- */
+    .comprar-imagen {
+        transition: none;
+    }
+    .barra-progreso {
+        animation: none;
+        transform: scaleX(0);
+    }
+}
