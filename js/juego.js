@@ -157,6 +157,17 @@ function animarPagina() {
 
 
     /* ---------- 4 · HISTORIA: la saga en horizontal con la rueda ---------- */
+    ScrollTrigger.create({
+        trigger: '#historia',
+        start: function () {
+            return 'top ' + document.querySelector('.cabecera').offsetHeight;
+        },
+        end: '+=40%',
+        pin: true,
+        invalidateOnRefresh: true,
+        markers: verMarcadores
+    });
+
     const pista = document.querySelector('.historia-pista');
     let destino = 0;
     let ultimaRueda = 0;

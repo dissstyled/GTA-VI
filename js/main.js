@@ -101,6 +101,21 @@ function animarPagina() {
         });
     });
 
+    gsap.to('.inicio-fondo', {
+        y: function () {
+            return document.querySelector('#inicio').offsetHeight * 0.3;
+        },
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '#inicio',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+            invalidateOnRefresh: true,
+            markers: verMarcadores
+        }
+    });
+
 
     /* ---------- 2 · ÉPOCAS: scroll horizontal ---------- */
     const epocas = gsap.utils.toArray('.epoca');
@@ -224,11 +239,8 @@ function animarPagina() {
     }
 
     function irA(destino) {
-        const i = epocas.indexOf(document.querySelector(destino));
         if (destino === '#epocas') {
             deslizar(paradas()[1]);
-        } else if (i >= 0) {
-            deslizar(paradas()[i + 1]);
         } else {
             deslizar(destino);
         }
@@ -239,16 +251,6 @@ function animarPagina() {
             evento.preventDefault();
             irA(enlace.getAttribute('href'));
         });
-    });
-
-    epocas.forEach(function (epoca) {
-        if (window.location.search.includes(epoca.id)) {
-            window.addEventListener('load', function () {
-                setTimeout(function () {
-                    irA('#' + epoca.id);
-                }, 500);
-            });
-        }
     });
 
     if (conRaton) {

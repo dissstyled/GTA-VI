@@ -13,12 +13,19 @@
 /* ---------- COMPONENTES (clases propias) ---------- */
 @layer components {
 
+    .oscuro {
+        --color-fondo: var(--color-oscuro-fondo);
+    }
+
     .modo-claro {
         background-color: var(--color-superficie);
         color: var(--color-texto);
     }
 
-    .modo-oscuro {
+    .modo-oscuro,
+    .oscuro .cabecera,
+    .oscuro #argumento,
+    .oscuro #mapa {
         --color-fondo: var(--color-oscuro-fondo);
         --color-superficie: var(--color-oscuro-superficie);
         --color-linea: var(--color-oscuro-linea);
@@ -40,6 +47,59 @@
         transform-origin: 0 50%;
         transform: scaleX(0);
         pointer-events: none;
+    }
+
+    .pantalla-carga {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        background-color: black;
+        background-image: linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.7)), url("../media/portada2.jpeg");
+        background-size: cover;
+        background-position: center;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .pantalla-carga.oculta {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .pantalla-carga-logo {
+        width: 7rem;
+        height: auto;
+    }
+
+    .pantalla-carga-barra {
+        width: 10rem;
+        height: 2px;
+        background-color: rgb(255 255 255 / 0.25);
+    }
+
+    .pantalla-carga-relleno {
+        width: 0;
+        height: 100%;
+        background-color: white;
+        transition: width 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+        .pantalla-carga {
+            background-image: linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.7)), url("../media/portada.jpeg");
+        }
+
+        .pantalla-carga-logo {
+            width: 9rem;
+        }
+
+        .pantalla-carga-barra {
+            width: 12rem;
+        }
     }
 
     .carga {
@@ -89,6 +149,77 @@
     }
 
 
+    /* ---------- MENÚ ---------- */
+    .menu {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        background-color: var(--color-superficie);
+        font-size: 2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .menu-enlace span {
+        padding: 0.1em 0.3em;
+    }
+
+    .menu-enlace:hover span,
+    .menu-enlace:focus-visible span {
+        background-color: var(--color-acento);
+        color: var(--color-sobre-acento);
+    }
+
+    .interruptor {
+        display: block;
+        width: 2.75rem;
+        height: 1.5rem;
+        padding: 2px;
+        border: 2px solid currentColor;
+    }
+
+    .interruptor-bola {
+        display: block;
+        width: calc(1.5rem - 8px);
+        height: calc(1.5rem - 8px);
+        background-color: currentColor;
+    }
+
+    .oscuro .interruptor-bola {
+        transform: translateX(1.25rem);
+    }
+
+    .oscuro .cabecera img {
+        filter: invert(1);
+    }
+
+    .boton-menu.abierto span:first-child {
+        transform: translateY(0.5rem) rotate(45deg);
+    }
+
+    .boton-menu.abierto .boton-menu-medio {
+        opacity: 0;
+    }
+
+    .boton-menu.abierto span:last-child {
+        transform: translateY(-0.5rem) rotate(-45deg);
+    }
+
+    @media (min-width: 768px) {
+        .menu {
+            position: static;
+            flex-direction: row;
+            gap: 2.5rem;
+            background-color: transparent;
+            font-size: 1rem;
+        }
+    }
+
+
     /* ---------- 1 · INICIO ---------- */
     .mando {
         display: block;
@@ -98,15 +229,18 @@
     }
 
     .inicio {
-        background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada2.webp");
-        background-size: cover;
-        background-position: center;
+        z-index: 0;
+        overflow: hidden;
     }
 
-    @media (min-width: 768px) {
-        .inicio {
-            background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada.webp");
-        }
+    .inicio-fondo {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.6;
     }
 
     .inicio .carga {
@@ -295,18 +429,20 @@
     .historia {
         padding-top: 4rem;
         background-color: var(--color-acento);
+        background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada2.jpeg");
+        background-size: cover;
+        background-position: center;
         color: var(--color-sobre-acento);
     }
 
     .historia-cuerpo {
         display: flex;
         flex-direction: column;
-        gap: 5rem;
+        gap: 3.5rem;
         padding: 3rem 0 4rem;
     }
 
-    .historia-titulo,
-    .historia-texto {
+    .historia-titulo {
         padding: 0 1.5rem;
     }
 
@@ -322,11 +458,13 @@
         display: flex;
         overflow-x: auto;
         padding: 0.5rem 1.5rem;
+        scrollbar-width: none;
     }
 
     .historia-paso {
         flex: 0 0 auto;
         width: min(70vw, 22rem);
+        padding: 0 0.5rem;
     }
 
     .historia-enlace {
@@ -334,14 +472,32 @@
         flex-direction: column;
         align-items: center;
         gap: 1rem;
+        padding: 1.5rem 1rem;
+        background-color: rgb(0 0 0 / 0.6);
         opacity: 0.45;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease;
     }
 
     .historia-enlace:hover,
     .historia-enlace:focus-visible,
     .historia-actual .historia-enlace {
         opacity: 1;
+    }
+
+    .historia-enlace:hover,
+    .historia-enlace:focus-visible {
+        background-color: rgb(255 255 255 / 0.6);
+        color: var(--color-texto);
+    }
+
+    .historia-enlace:hover .historia-linea,
+    .historia-enlace:focus-visible .historia-linea {
+        background-color: var(--color-texto);
+    }
+
+    .historia-enlace:hover .historia-punto,
+    .historia-enlace:focus-visible .historia-punto {
+        border-color: var(--color-texto);
     }
 
     .historia-logo {
@@ -386,7 +542,10 @@
     }
 
     .historia-texto {
-        max-width: calc(750px + 3rem);
+        max-width: 750px;
+        margin: 0 1.5rem;
+        padding: 1rem 1.25rem;
+        background-color: rgb(0 0 0 / 0.8);
         font-size: 0.9375rem;
         line-height: 1.7;
     }
@@ -394,6 +553,7 @@
     @media (min-width: 768px) {
         .historia {
             padding-top: 5rem;
+            background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), url("../media/portada.jpeg");
         }
 
         .historia-titulo {
@@ -401,12 +561,11 @@
         }
 
         .historia-cuerpo {
-            gap: 12rem;
+            gap: 6rem;
             padding: 4.5rem 0 6rem;
         }
 
-        .historia-titulo,
-        .historia-texto {
+        .historia-titulo {
             padding: 0 4rem;
         }
 
@@ -431,7 +590,9 @@
         }
 
         .historia-texto {
-            max-width: calc(900px + 8rem);
+            max-width: 900px;
+            margin: 0 4rem;
+            padding: 1.5rem 2rem;
             font-size: clamp(1rem, 1.4vw, 1.125rem);
         }
     }
@@ -444,6 +605,10 @@
         align-items: center;
         background-color: var(--color-acento);
         color: var(--color-sobre-acento);
+    }
+
+    .oscuro .comprar {
+        background-color: var(--color-oscuro-fondo);
     }
 
     .comprar-contenido {
@@ -736,14 +901,6 @@
         width: calc(var(--escena) * 0.914);
     }
 
-    #ps4 .epoca-fondo {
-        inset: auto;
-        top: calc(50% - var(--escena) * 0.3422);
-        left: calc(50% - var(--escena) * 0.4547);
-        width: calc(var(--escena) * 0.909);
-        height: auto;
-    }
-
     #ps4 .epoca-logo {
         top: 9.3%;
         left: 11.97%;
@@ -901,7 +1058,9 @@
 /* ---------- MOVIMIENTO REDUCIDO (fuera de capas: gana a todo) ---------- */
 @media (prefers-reduced-motion: reduce) {
     .carga,
-    .carga-relleno {
+    .carga-relleno,
+    .pantalla-carga,
+    .pantalla-carga-relleno {
         transition: none;
     }
 

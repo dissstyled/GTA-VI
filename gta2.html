@@ -44,11 +44,40 @@
 </head>
 <body class="bg-fondo font-texto text-texto">
 
+    <div class="pantalla-carga" aria-hidden="true">
+        <img src="media/logo-gta-vi.svg" alt="" width="251" height="195" class="pantalla-carga-logo">
+        <div class="pantalla-carga-barra"><div class="pantalla-carga-relleno"></div></div>
+    </div>
+
+    <!-- ================= MENÚ ================= -->
+    <nav class="cabecera fixed inset-x-0 top-0 z-[60] grid h-14 grid-cols-[1fr_auto_1fr] items-center bg-superficie px-4 text-texto md:h-16 md:px-16" aria-label="Principal">
+        <a href="index.html" class="relative z-10 col-start-2 row-start-1 md:col-start-1 md:justify-self-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-texto">
+            <img src="media/playstation.png" alt="PlayStation, inicio" width="748" height="181" class="block h-6 w-auto md:h-7">
+        </a>
+        <ul id="menu" class="menu hidden md:col-start-2 md:row-start-1 md:flex">
+            <li><a href="index.html#inicio" class="menu-enlace focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-texto"><span>Inicio</span></a></li>
+            <li><a href="index.html#epocas" class="menu-enlace focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-texto"><span>Historia</span></a></li>
+            <li><a href="index.html#comprar" class="menu-enlace focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-texto"><span>Comprar</span></a></li>
+            <li class="absolute bottom-12 left-1/2 -translate-x-1/2 md:bottom-auto md:left-auto md:right-16 md:top-1/2 md:translate-x-0 md:-translate-y-1/2">
+                <button id="cambiar-modo" type="button" aria-pressed="false" aria-label="Activar modo oscuro" title="Activar modo oscuro" class="flex cursor-pointer items-center gap-3 text-base focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-texto">
+                    <span class="md:sr-only">Modo oscuro</span>
+                    <span class="interruptor"><span class="interruptor-bola"></span></span>
+                </button>
+            </li>
+        </ul>
+        <button id="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" class="boton-menu relative z-10 col-start-3 row-start-1 flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 justify-self-end md:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-texto">
+            <span class="block h-0.5 w-6 bg-texto"></span>
+            <span class="boton-menu-medio block h-0.5 w-6 bg-texto"></span>
+            <span class="block h-0.5 w-6 bg-texto"></span>
+        </button>
+    </nav>
+
     <!-- ================= PORTADA: capas de la diapositiva de PS1 · una pantalla de alto ================= -->
     <header class="epoca portada-juego justify-start lg:justify-center">
-        <img src="media/GTA2-fondo.png" alt="Taxi amarillo visto desde arriba con una mirilla roja encima" width="1440" height="1080" class="epoca-fondo object-right-bottom lg:object-bottom">
+        <img src="media/taxi.png" alt="Taxi amarillo visto desde arriba con una mirilla roja encima" width="563" height="1218" class="epoca-fondo lg:hidden">
+        <img src="media/GTA2-fondo.png" alt="Taxi amarillo visto desde arriba con una mirilla roja encima" width="1440" height="1080" class="epoca-fondo hidden object-bottom lg:block">
         <div class="epoca-escena aspect-4/3">
-            <img src="media/GTA2-logo.png" alt="GTA 2" width="1440" height="1080" class="epoca-logo origin-[50.4%_20.4%]">
+            <img src="media/GTA2-logo.png" alt="GTA 2" width="1440" height="1080" class="epoca-logo top-[85%] lg:top-[20%] origin-[50.4%_20.4%]">
         </div>
         <div class="absolute inset-x-0 bottom-0 z-10 px-6 pb-6 md:px-16 md:pb-10">
             <div class="epoca-texto mx-auto max-w-6xl px-0 lg:static lg:w-auto">
@@ -68,7 +97,7 @@
                     <p class="text-lg leading-relaxed">Cuanto más caos montas, más te busca la policía. GTA 2 fue el primero de la saga con seis niveles de búsqueda, marcados con cabezas de policía. Su coche patrulla, el que ves aquí, es un diseño propio del juego: retrofuturista, con aire de los años 40 y de los más rápidos de la ciudad.</p>
                 </div>
                 <figure class="entrar">
-                    <model-viewer
+                    <model-viewer loading="eager"
                         class="juego-modelo"
                         src="models/coche.glb"
                         alt="Coche patrulla azul y blanco de GTA 2 en 3D. Arrástralo para girarlo"
@@ -152,46 +181,25 @@
     </main>
 
     <!-- ================= PIE ================= -->
-    <footer class="pie modo-oscuro border-t border-linea px-6 py-16 md:px-16 md:py-20">
-        <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
-            <div class="flex flex-col gap-5">
-                <p class="text-sm font-bold uppercase tracking-[0.3em] text-acento">GTA × PlayStation</p>
-                <h2 class="text-4xl font-extralight leading-tight md:text-5xl">Una historia.<br>Muchas generaciones.</h2>
-                <p class="max-w-sm text-base leading-relaxed text-texto-suave">
-                    Un recorrido por la evolución de Grand Theft Auto junto a las consolas PlayStation.
-                </p>
-            </div>
-
-            <nav aria-label="Navegación del sitio" class="flex flex-col gap-5">
-                <h3 class="text-sm font-bold uppercase tracking-[0.3em] text-acento">Explorar la web</h3>
-                <ul class="flex flex-col gap-3">
-                    <li><a href="index.html#inicio" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Inicio</a></li>
-                    <li><a href="index.html#epocas" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Todas las épocas</a></li>
-                    <li><a href="index.html#comprar" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Pack GTA VI + PS5</a></li>
-                </ul>
-            </nav>
-
-            <nav aria-label="Apartados por consola" class="flex flex-col gap-5">
-                <h3 class="text-sm font-bold uppercase tracking-[0.3em] text-acento">Por generación</h3>
-                <ul class="grid grid-cols-2 gap-x-6 gap-y-3">
-                    <li><a href="index.html?ps1" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">PlayStation 1</a></li>
-                    <li><a href="index.html?ps2" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">PlayStation 2</a></li>
-                    <li><a href="index.html?ps3" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">PlayStation 3</a></li>
-                    <li><a href="index.html?ps4" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">PlayStation 4</a></li>
-                    <li><a href="index.html?ps5" class="inline-block text-base text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">PlayStation 5</a></li>
+    <footer class="pie modo-oscuro border-t border-linea px-6 py-10 md:px-16">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <p class="font-cartel text-2xl uppercase">GTA VI + PS5: Legacy Edition</p>
+            <nav aria-label="Pie">
+                <ul class="flex flex-wrap gap-x-8 gap-y-3">
+                    <li><a href="index.html#inicio" class="inline-block text-sm font-bold uppercase tracking-[0.15em] text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Inicio</a></li>
+                    <li><a href="index.html#epocas" class="inline-block text-sm font-bold uppercase tracking-[0.15em] text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Historia</a></li>
+                    <li><a href="index.html#comprar" class="inline-block text-sm font-bold uppercase tracking-[0.15em] text-texto transition hover:text-acento focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Comprar</a></li>
                 </ul>
             </nav>
         </div>
-
-        <div class="mt-14 flex flex-col gap-4 border-t border-linea pt-6 text-xs uppercase tracking-[0.18em] text-texto-suave md:flex-row md:items-center md:justify-between">
-            <p>GTA + PlayStation · Legacy Edition</p>
-            <a href="index.html#inicio" class="inline-block text-acento transition hover:text-texto focus-visible:text-texto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento motion-reduce:transition-none">Volver al inicio ↑</a>
-        </div>
+        <p class="mt-8 border-t border-linea pt-6 text-xs text-texto-suave">Proyecto académico de Maquetación Web con Hojas de Estilo (UDIT, 2026/27), sin relación con Rockstar Games ni con Sony Interactive Entertainment.</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="js/carga.js"></script>
+    <script src="js/menu.js"></script>
     <script src="js/juego.js"></script>
 </body>
 </html>
