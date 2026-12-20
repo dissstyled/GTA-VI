@@ -137,7 +137,7 @@ function animarPagina() {
 
     const capas = [
         { selector: '.epoca-fondo', retraso: 0.1, escala: 1 },
-        { selector: '.epoca-texto', retraso: 0.35, escala: 1 },
+        { selector: '.epoca-texto, .epoca-marca', retraso: 0.35, escala: 1 },
         { selector: '.epoca-logo', retraso: 0.8, escala: 1.1 },
         { selector: '.epoca-personaje', retraso: 0.75, escala: 1.13 },
         { selector: '.epoca-delante', retraso: 0.7, escala: 1.16 }
@@ -222,6 +222,34 @@ function animarPagina() {
             }
         }, (duracion + pausa) * 1000);
     }
+
+    function irA(destino) {
+        const i = epocas.indexOf(document.querySelector(destino));
+        if (destino === '#epocas') {
+            deslizar(paradas()[1]);
+        } else if (i >= 0) {
+            deslizar(paradas()[i + 1]);
+        } else {
+            deslizar(destino);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
+        enlace.addEventListener('click', function (evento) {
+            evento.preventDefault();
+            irA(enlace.getAttribute('href'));
+        });
+    });
+
+    epocas.forEach(function (epoca) {
+        if (window.location.search.includes(epoca.id)) {
+            window.addEventListener('load', function () {
+                setTimeout(function () {
+                    irA('#' + epoca.id);
+                }, 500);
+            });
+        }
+    });
 
     if (conRaton) {
         window.addEventListener('wheel', function (evento) {
