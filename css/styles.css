@@ -30,20 +30,17 @@
         background-color: var(--color-superficie);
         color: var(--color-texto);
     }
-
-       
     .barra-progreso {
         position: fixed;
         inset: 0 0 auto 0;
         z-index: 50;
         height: 4px;
-        background-color: white;
-        box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+        background-color:rgb(255, 255, 255);
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
         transform-origin: 0 50%;
         transform: scaleX(0);
         pointer-events: none;
     }
-
 
     .carga {
         position: absolute;
@@ -189,11 +186,11 @@
     .epoca-consola,
     .epoca-descripcion {
         padding: 0.5rem 0.75rem;
-        background-color: rgb(0 0 0 / 0.6);
+        background-color: rgb(0 0 0 / 0.8);
     }
 
     .epoca-titulo {
-        font-size: 2.5rem;
+        font-size: min(2.5rem, 9.7vw);
         line-height: 1.1;
     }
 
@@ -211,6 +208,14 @@
         margin-top: 1rem;
         padding: 1rem 2rem;
         font-size: 1.125rem;
+    }
+
+    .epoca-marca {
+        position: absolute;
+        right: 1.5rem;
+        bottom: 0;
+        z-index: 1;
+        width: 3rem;
     }
 
     @media (min-width: 1024px) {
@@ -251,11 +256,17 @@
         }
 
         .epoca-boton {
-            width: 16.3em;
-            height: 4.8em;
-            margin-top: 1.25em;
+            width: 73.36%;
+            aspect-ratio: 16.3 / 4.8;
+            margin-top: 5.625%;
             padding: 0;
-            font-size: 1.5em;
+            font-size: 1.25rem;
+        }
+
+        .epoca-marca {
+            right: 6.64%;
+            bottom: 11%;
+            width: 5.8em;
         }
     }
 
@@ -467,8 +478,36 @@
         .comprar-precios li {
             padding: 0.875rem 0;
         }
-        
-        
+    }
+
+
+    /* ---------- 5 · PÁGINAS DE JUEGO ---------- */
+    .portada-juego,
+    .js .portada-juego {
+        height: 75svh;
+    }
+
+    @media (min-width: 1024px) {
+        .portada-juego .epoca-escena,
+        .portada-juego .epoca-personaje {
+            width: min(100%, 100svh, 1440px);
+        }
+
+        .portada-juego .epoca-escena,
+        .portada-juego .epoca-texto {
+            font-size: min(1.111vw, 1.1111svh, 16px);
+        }
+    }
+
+    .juego-modelo {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .js .entrar {
+        visibility: hidden;
     }
 
 
@@ -490,6 +529,7 @@
         animation-timeline: scroll(root);
     }
 }
+
 /* ---------- 1 · INICIO ---------- */
 
 
@@ -500,6 +540,261 @@
 
 
 /* ---------- LIBRERÍAS (fuera de capas para ganarles) ---------- */
+
+
+/* ---------- PANTALLAS 16:10 (fuera de capas: gana a las utilidades) ---------- */
+@media (min-width: 1024px) {
+    #ps5 {
+        --escena: min(100vw, 160svh, 1728px);
+    }
+
+    #ps5 .epoca-escena {
+        width: var(--escena);
+        aspect-ratio: 16 / 10;
+    }
+
+    #ps5 .epoca-texto {
+        width: 33.33em;
+    }
+
+    #ps5 .epoca-personaje {
+        right: auto;
+        left: calc(50% + var(--escena) * 0.125 - min(160svh, var(--escena) * 1.2) * 0.625);
+        width: min(160svh, var(--escena) * 1.2);
+        max-width: none;
+    }
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 16 / 10) {
+    .epocas .epoca {
+        --escena: min(100vw, 160svh, 1728px);
+    }
+
+    .epocas .epoca-escena {
+        width: var(--escena);
+        aspect-ratio: 16 / 10;
+        font-size: calc(var(--escena) / 128);
+    }
+
+    .epocas .epoca-texto {
+        top: 52%;
+        left: 6.64%;
+        width: 33.33em;
+    }
+
+    .epocas .epoca-personaje {
+        right: auto;
+    }
+
+    #ps5 .epoca-personaje {
+        left: calc(50% - var(--escena) * 0.5);
+        width: var(--escena);
+    }
+
+    #ps1 .epoca-fondo {
+        object-position: 50% 39%;
+    }
+
+    #ps1 .epoca-logo {
+        top: 4.55%;
+        left: 8.69%;
+        width: 81.9%;
+    }
+
+    #ps1 .epoca-texto {
+        left: 51.56%;
+    }
+
+    #ps2 .epoca-logo {
+        top: -7.65%;
+        left: -0.91%;
+        width: 95.9%;
+    }
+
+    #ps2 .epoca-delante {
+        top: -3.81%;
+        left: 9.1%;
+        width: 91.6%;
+    }
+
+    #ps2 .epoca-personaje {
+        right: 0;
+        bottom: min(0px, calc(50% - var(--escena) * 0.4114));
+        width: calc(var(--escena) * 0.954);
+    }
+
+    #ps3 .epoca-logo {
+        top: 4%;
+        left: 16.1%;
+        width: 82.1%;
+    }
+
+    #ps3 .epoca-personaje {
+        bottom: min(0px, calc(50% - var(--escena) * 0.3589));
+        left: calc(50% - var(--escena) * 0.3703);
+        width: calc(var(--escena) * 0.914);
+    }
+
+    #ps4 .epoca-fondo {
+        inset: auto;
+        top: calc(50% - var(--escena) * 0.3422);
+        left: calc(50% - var(--escena) * 0.4547);
+        width: calc(var(--escena) * 0.909);
+        height: auto;
+    }
+
+    #ps4 .epoca-logo {
+        top: 9.3%;
+        left: 11.97%;
+        width: 81.5%;
+    }
+
+    #ps4 .epoca-personaje {
+        left: calc(50% - var(--escena) * 0.4153);
+        width: calc(var(--escena) * 0.828);
+    }
+}
+
+
+/* ---------- PANTALLAS MÓVILES (fuera de capas: gana a las utilidades) ---------- */
+@media (max-width: 1023px) {
+    .epocas .epoca {
+        --escena: min(100vw, 46.08svh);
+    }
+
+    .epocas .epoca-escena {
+        width: var(--escena);
+        aspect-ratio: 282 / 612;
+        font-size: calc(var(--escena) / 45.4);
+    }
+
+    .epocas .epoca-logo,
+    .epocas .epoca-delante,
+    .epocas .epoca-personaje {
+        max-width: none;
+    }
+
+    .epocas .epoca-texto {
+        position: absolute;
+        top: 54.2%;
+        left: 11.5%;
+        width: 33.33em;
+        gap: 0.625em;
+        padding: 0;
+    }
+
+    .epocas .epoca-titulo {
+        padding: 0.16em 0.4em;
+        font-size: 3.125em;
+        line-height: 1.33;
+    }
+
+    .epocas .epoca-consola {
+        padding: 0.375em 0.625em;
+        font-size: 2em;
+        line-height: 1.2;
+    }
+
+    .epocas .epoca-descripcion {
+        max-width: none;
+        padding: 0.5em 0.8333em;
+        font-size: 1.5em;
+        line-height: 1.35;
+    }
+
+    .epocas .epoca-boton {
+        width: 73.36%;
+        aspect-ratio: 16.3 / 4.8;
+        margin-top: 5.625%;
+        padding: 0;
+    }
+
+    .epocas .epoca-marca {
+        right: auto;
+        bottom: 7%;
+        left: 11.5%;
+        width: 10.3%;
+    }
+
+    #ps1 .epoca-logo {
+        top: 34.28%;
+        left: -26.81%;
+        width: 149.1%;
+    }
+
+    #ps2 .epoca-logo {
+        top: -5.97%;
+        left: -68.91%;
+        width: 212.55%;
+    }
+
+    #ps2 .epoca-delante {
+        top: -2.18%;
+        left: -50.09%;
+        width: 171.26%;
+    }
+
+    #ps2 .epoca-personaje {
+        right: min(0px, calc(50% - var(--escena) * 0.8936));
+        bottom: min(0px, calc(50% - var(--escena) * 1.1274));
+        width: calc(var(--escena) * 2.451);
+    }
+
+    #ps3 .epoca-logo {
+        top: 1.16%;
+        left: -4.15%;
+        width: 157.87%;
+    }
+
+    #ps3 .epoca-personaje {
+        right: auto;
+        left: calc(50% - var(--escena) * 1.2262);
+        width: calc(var(--escena) * 2.41);
+    }
+
+    #ps4 .epoca-fondo {
+        inset: auto;
+        top: calc(50% - var(--escena) * 1.0862);
+        left: calc(50% - var(--escena) * 1.1758);
+        width: calc(var(--escena) * 3.002);
+        max-width: none;
+        height: auto;
+    }
+
+    #ps4 .epoca-logo {
+        top: -1.66%;
+        left: -50.56%;
+        width: 171.96%;
+    }
+
+    #ps4 .epoca-personaje {
+        right: auto;
+        left: calc(50% - var(--escena) * 1.1362);
+        width: calc(var(--escena) * 2.4371);
+    }
+
+    #ps5 .epoca-fondo {
+        inset: auto;
+        top: calc(50% - var(--escena) * 1.1332);
+        left: calc(50% - var(--escena) * 1.6262);
+        width: calc(var(--escena) * 3.696);
+        max-width: none;
+        height: auto;
+    }
+
+    #ps5 .epoca-logo {
+        top: -7.16%;
+        left: -45.42%;
+        width: 245.44%;
+    }
+
+    #ps5 .epoca-personaje {
+        right: auto;
+        bottom: min(0px, calc(50% - var(--escena) * 1.1724));
+        left: calc(50% - var(--escena) * 1.8234);
+        width: calc(var(--escena) * 2.778);
+    }
+}
 
 
 /* ---------- MOVIMIENTO REDUCIDO (fuera de capas: gana a todo) ---------- */
