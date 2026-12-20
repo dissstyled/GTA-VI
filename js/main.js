@@ -142,7 +142,6 @@ function animarPagina() {
             scrub: true,
             invalidateOnRefresh: true,
             markers: verMarcadores,
-            snap: conRaton ? false : { snapTo: 1 / ultima, duration: { min: 0.3, max: 0.8 }, ease: 'power2.inOut' },
             onEnterBack: function (self) {
                 if (conRaton && !moviendo) {
                     deslizar(self.end);
@@ -188,15 +187,6 @@ function animarPagina() {
             }
         });
     });
-
-    if (!conRaton) {
-        ScrollTrigger.create({
-            trigger: '#inicio',
-            start: 'top top',
-            end: 'bottom top',
-            snap: { snapTo: 1, duration: { min: 0.3, max: 0.8 }, ease: 'power2.inOut' }
-        });
-    }
 
     function paradas() {
         const tramo = horizontal.scrollTrigger;
@@ -255,6 +245,72 @@ function animarPagina() {
             irA(enlace.getAttribute('href'));
         });
     });
+
+    function dentroDeEpocas(abajo) {
+        const fin = horizontal.scrollTrigger.end;
+        return window.scrollY <= fin + 1 || (!abajo && window.scrollY <= fin + window.innerHeight + 1);
+    }
+
+    if (!conRaton) {
+        let toqueX = null;
+        let toqueY = null;
+        let toqueDentro = false;
+
+        window.addEventListener('touchstart', function (evento) {
+            toqueX = evento.touches[0].clientX;
+            toqueY = evento.touches[0].clientY;
+            toqueDentro = false;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', function (evento) {
+            if (toqueY === null || evento.touches.length > 1) {
+                return;
+            }
+            toqueDentro = dentroDeEpocas(toqueY > evento.touches[0].clientY);
+            if (toqueDentro) {
+                evento.preventDefault();
+            }
+        }, { passive: false });
+
+        window.addEventListener('touchend', function (evento) {
+            if (toqueY === null || !toqueDentro) {
+                toqueY = null;
+                return;
+            }
+            const distanciaX = toqueX - evento.changedTouches[0].clientX;
+            const distanciaY = toqueY - evento.changedTouches[0].clientY;
+            toqueY = null;
+            if (Math.abs(distanciaY) < 40 || Math.abs(distanciaY) < Math.abs(distanciaX)) {
+                return;
+            }
+            const abajo = distanciaY > 0;
+            if (moviendo) {
+                pendiente = abajo ? 1 : -1;
+                return;
+            }
+            pasar(abajo);
+        });
+
+        let esperaScroll;
+
+        window.addEventListener('scroll', function () {
+            clearTimeout(esperaScroll);
+            esperaScroll = setTimeout(function () {
+                const y = window.scrollY;
+                const lista = paradas();
+                lista.push(horizontal.scrollTrigger.end + window.innerHeight);
+                if (toqueY !== null || moviendo || y > lista[lista.length - 1] + 1) {
+                    return;
+                }
+                const cerca = lista.reduce(function (a, b) {
+                    return Math.abs(b - y) < Math.abs(a - y) ? b : a;
+                });
+                if (Math.abs(cerca - y) > 2) {
+                    deslizar(cerca);
+                }
+            }, 150);
+        });
+    }
 
     if (conRaton) {
         window.addEventListener('wheel', function (evento) {
