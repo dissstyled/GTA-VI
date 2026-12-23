@@ -1,51 +1,94 @@
-/* =========================================================
-   main.js · GTA y PlayStation
-   GSAP + ScrollTrigger + Lenis + model-viewer
-   Docs: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
-   ========================================================= */
-
-// Abre index.html?marcadores para ver el inicio y el fin de cada ScrollTrigger
 const verMarcadores = window.location.search.includes('marcadores');
 
-// ¿El sistema pide "reducir movimiento"?
 const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* ---------- 0 · PREPARAR: plugin y Lenis sincronizado con ScrollTrigger ---------- */
 gsap.registerPlugin(ScrollTrigger);
 
-const lenis = new Lenis({ anchors: true });   // sin autoRaf: lo mueve el reloj de GSAP
-lenis.on('scroll', ScrollTrigger.update);     // cada vez que Lenis mueve la página, ScrollTrigger se entera
+const lenis = new Lenis({ anchors: true });
+lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(function (tiempo) {
-    lenis.raf(tiempo * 1000);                 // GSAP cuenta en segundos y Lenis en milisegundos
+    lenis.raf(tiempo * 1000);
 });
 gsap.ticker.lagSmoothing(0);
 
+document.querySelectorAll('model-viewer').forEach(function (visor) {
+    const carga = visor.querySelector('.carga');
+    const relleno = visor.querySelector('.carga-relleno');
+    const porcentaje = visor.querySelector('.carga-porcentaje');
+
+    visor.addEventListener('progress', function (evento) {
+        const progreso = evento.detail.totalProgress;
+        relleno.style.width = (progreso * 100) + '%';
+        porcentaje.textContent = Math.round(progreso * 100);
+    });
+
+    visor.addEventListener('load', function () {
+        carga.classList.add('oculta');
+    });
+
+    visor.addEventListener('error', function () {
+        carga.classList.add('error');
+        carga.querySelector('.carga-texto').textContent = 'No se ha podido cargar el modelo 3D';
+    });
+});
+
 
 if (reducirMovimiento) {
-    document.documentElement.classList.remove('js');   // sin animaciones: la web se ve "normal"
+    document.documentElement.classList.remove('js');
 } else {
     animarPagina();
 }
 
 
-// Cada sección, su bloque numerado (mismo número que en index.html)
 function animarPagina() {
     /* ---------- 1 · INICIO: modelo 3D del mando ---------- */
+    const visor = document.querySelector('.mando');
+    const vuelta = 180;
+    const camara = { giro: 0 };
+    let partida;
+
+    function moverCamara() {
+        const giro = partida.theta + camara.giro * Math.PI / 180;
+        visor.cameraOrbit = giro + 'rad ' + partida.phi + 'rad ' + partida.radius + 'm';
+    }
+
+    visor.addEventListener('load', function () {
+        partida = visor.getCameraOrbit();
+
+        visor.addEventListener('camera-change', function (evento) {
+            if (evento.detail.source === 'user-interaction') {
+                partida = visor.getCameraOrbit();
+                partida.theta -= camara.giro * Math.PI / 180;
+            }
+        });
+
+        gsap.to(camara, {
+            giro: vuelta,
+            ease: 'none',
+            onUpdate: moverCamara,
+            scrollTrigger: {
+                trigger: '#inicio',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+                markers: verMarcadores
+            }
+        });
+    });
 
 
     /* ---------- 2 · ÉPOCAS: scroll horizontal ---------- */
-    // Con ratón, cada golpe de rueda da un paso: Inicio → PS1 → … → PS5 → Comprar
-    const ultima = gsap.utils.toArray('.epoca').length - 1;           // índice de la última diapositiva (PS5)
-    const conRaton = window.matchMedia('(pointer: fine)').matches;   // ratón o trackpad (no pantalla táctil)
-    const duracion = 0.8;                                 // segundos que tarda cada paso
-    const suave = gsap.parseEase('power2.inOut');         // arranca y frena suave, sin cola larga
-    let moviendo = false;    // true mientras dura un paso
-    let pendiente = 0;       // golpe que llegó a medio paso: 1 abajo, -1 arriba, 0 ninguno
-    let ultimaRueda = 0;     // cuándo se movió la rueda por última vez (ms)
-    let dentroAntes = false; // ¿el golpe anterior ya estaba en la zona de pasos?
+    const ultima = gsap.utils.toArray('.epoca').length - 1;
+    const conRaton = window.matchMedia('(pointer: fine)').matches;
+    const duracion = 0.8;
+    const suave = gsap.parseEase('power2.inOut');
+    let moviendo = false;
+    let pendiente = 0;
+    let ultimaRueda = 0;
+    let dentroAntes = false;
 
-    // La sección se queda fija y la pista avanza en horizontal: una pantalla de scroll por diapositiva
     const horizontal = gsap.to('.epocas-pista', {
         xPercent: -100 * ultima,
         ease: 'none',
@@ -57,9 +100,7 @@ function animarPagina() {
             scrub: true,
             invalidateOnRefresh: true,
             markers: verMarcadores,
-            // En táctil se desliza con el dedo y, al soltar, se coloca en la diapositiva más cercana
             snap: conRaton ? false : { snapTo: 1 / ultima, duration: { min: 0.3, max: 0.8 }, ease: 'power2.inOut' },
-            // Si Lenis entra lanzado desde abajo sin pasar por la rueda, se coloca en la PS5
             onEnterBack: function (self) {
                 if (conRaton && !moviendo) {
                     deslizar(self.end);
@@ -68,7 +109,6 @@ function animarPagina() {
         }
     });
 
-    // En táctil, Inicio también se coloca solo: arriba del todo o en la PS1
     if (!conRaton) {
         ScrollTrigger.create({
             trigger: '#inicio',
@@ -78,7 +118,6 @@ function animarPagina() {
         });
     }
 
-    // Paradas de la rueda: Inicio (arriba del todo) y una por diapositiva (PS1 al empezar el tramo fijado, PS5 al acabarlo)
     function paradas() {
         const st = horizontal.scrollTrigger;
         const lista = [0];
@@ -88,7 +127,6 @@ function animarPagina() {
         return lista;
     }
 
-    // Un paso hacia abajo o hacia arriba; después de la PS5 sigue hasta Comprar
     function pasar(abajo) {
         const y = window.scrollY;
         const lista = paradas();
@@ -96,7 +134,7 @@ function animarPagina() {
             lista.reverse();
         }
         const destino = lista.find(function (parada) {
-            return abajo ? parada > y + 1 : parada < y - 1;   // la primera parada en esa dirección
+            return abajo ? parada > y + 1 : parada < y - 1;
         });
         if (destino !== undefined) {
             deslizar(destino);
@@ -105,16 +143,14 @@ function animarPagina() {
         }
     }
 
-    // Desliza con Lenis; al acabar, da el golpe que quedó pendiente (si lo hay)
     function deslizar(destino) {
         moviendo = true;
         lenis.scrollTo(destino, {
             duration: duracion,
             easing: suave,
-            lock: true,      // Lenis no suma la rueda que llegue mientras tanto
-            force: true      // aunque Lenis estuviera a medio movimiento
+            lock: true,
+            force: true
         });
-        // Con el reloj y no con onComplete de Lenis: igual en un ordenador rápido que en uno lento
         setTimeout(function () {
             moviendo = false;
             if (pendiente !== 0) {
@@ -126,33 +162,30 @@ function animarPagina() {
     }
 
     if (conRaton) {
-        // capture: true → se ejecuta antes que Lenis, así decidimos si Lenis puede mover la página
         window.addEventListener('wheel', function (evento) {
-            // Vale la rueda vertical y el gesto horizontal del trackpad
             const delta = Math.abs(evento.deltaX) > Math.abs(evento.deltaY) ? evento.deltaX : evento.deltaY;
             if (delta === 0) {
                 return;
             }
             const abajo = delta > 0;
             const ahora = Date.now();
-            const golpeNuevo = ahora - ultimaRueda > 200;   // la rueda llevaba 0,2 s quieta: es otro golpe
+            const golpeNuevo = ahora - ultimaRueda > 200;
             ultimaRueda = ahora;
 
-            // Zona de pasos: Inicio y Épocas; subiendo, también la pantalla de debajo (así entra sin rebote)
             const fin = horizontal.scrollTrigger.end;
             const dentro = window.scrollY <= fin + 1 || (!abajo && window.scrollY < fin + window.innerHeight);
             const recienEntrado = dentro && !dentroAntes;
             dentroAntes = dentro;
-            document.body.toggleAttribute('data-lenis-prevent', dentro);   // dentro, Lenis no hace caso a la rueda
+            document.body.toggleAttribute('data-lenis-prevent', dentro);
             if (!dentro) {
-                return;                                     // fuera: scroll normal con Lenis
+                return;
             }
-            evento.preventDefault();                        // dentro, la rueda solo da pasos
+            evento.preventDefault();
             if (!golpeNuevo && !recienEntrado) {
-                return;                                     // mismo golpe: no se acumula
+                return;
             }
             if (moviendo) {
-                pendiente = abajo ? 1 : -1;                 // se da al acabar este paso (como mucho uno)
+                pendiente = abajo ? 1 : -1;
                 return;
             }
             pasar(abajo);
